@@ -26,6 +26,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.launcher66.AppInfo;
 import com.android.launcher66.BarCapacity;
 import com.android.launcher66.Launcher;
+import com.android.launcher66.IconAppearance;
 import com.android.launcher66.R;
 import com.android.launcher66.settings.Helpers;
 import com.android.launcher66.settings.Keys;
@@ -280,9 +281,9 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListHolder>
         applyTileMetrics(appListHolder);
 
         if ("com.android.launcher66.settings.SettingsActivity".equals(appListBean.className)) {
-            appListHolder.mAppIcon.setImageBitmap(getSettingsIconBitmap());
+            appListHolder.mAppIcon.setImageBitmap(IconAppearance.render(getSettingsIconBitmap()));
         } else {
-            appListHolder.mAppIcon.setImageBitmap(appListBean.icon);
+            appListHolder.mAppIcon.setImageBitmap(IconAppearance.render(appListBean.icon));
         }
 
         appListHolder.itemView.setOnClickListener(view -> {

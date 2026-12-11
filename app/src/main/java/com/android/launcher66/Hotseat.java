@@ -162,7 +162,7 @@ public class Hotseat extends FrameLayout {
         final TextView newBtn = (TextView) inflater.inflate(R.layout.all_apps_button, (ViewGroup) this.mContent, false);
         Drawable d = ContextCompat.getDrawable(context, icon);
         Utilities.resizeHotseatIconDrawable(d);
-        newBtn.setCompoundDrawables(null, d, null, null);
+        newBtn.setCompoundDrawables(null, IconAppearance.renderDrawable(d), null, null);
         newBtn.setTag(findIntentFromPackage(pkg));
         if (pkg.equals(PackageManagers.NAVI)) {
             newBtn.setText(getResources().getString(R.string.car_navi));
@@ -209,7 +209,7 @@ public class Hotseat extends FrameLayout {
         TextView newBtn = (TextView) inflater.inflate(R.layout.all_apps_button, (ViewGroup) this.mContent, false);
         Drawable d = ContextCompat.getDrawable(context, icon);
         Utilities.resizeIconDrawable(d);
-        newBtn.setCompoundDrawables(null, d, null, null);
+        newBtn.setCompoundDrawables(null, IconAppearance.renderDrawable(d), null, null);
         newBtn.setContentDescription(context.getString(title));
         if (this.mLauncher != null) {
             newBtn.setOnTouchListener(this.mLauncher.getHapticFeedbackTouchListener());

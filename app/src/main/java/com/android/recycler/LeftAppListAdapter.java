@@ -15,6 +15,7 @@ import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.launcher66.Launcher;
+import com.android.launcher66.IconAppearance;
 import com.android.launcher66.R;
 import com.android.launcher66.settings.Helpers;
 import com.android.launcher66.settings.Keys;
@@ -99,7 +100,7 @@ public class LeftAppListAdapter extends RecyclerView.Adapter<LeftAppListHolder> 
     @Override
     public void onBindViewHolder(final LeftAppListHolder appListHolder, int position) {
         final AppListBean appListBean = this.mData.get(position);
-        appListHolder.mAppIcon.setImageBitmap(appListBean.icon);
+        appListHolder.mAppIcon.setImageBitmap(IconAppearance.render(appListBean.icon));
 
         appListHolder.itemView.setOnClickListener(view -> {
             final String packageName = appListBean.packageName;

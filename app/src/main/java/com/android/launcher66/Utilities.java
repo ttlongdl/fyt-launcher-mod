@@ -78,7 +78,7 @@ public final class Utilities {
      * Returns a FastBitmapDrawable with the icon, accurately sized.
      */
     static Drawable createIconDrawable(Bitmap icon) {
-        FastBitmapDrawable d = new FastBitmapDrawable(icon);
+        FastBitmapDrawable d = new FastBitmapDrawable(IconAppearance.render(icon));
         d.setFilterBitmap(true);
         resizeIconDrawable(d);
         return d;
