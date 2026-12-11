@@ -4381,6 +4381,7 @@ out:            for (int i = x; i < x + spanX - 1 && x < xCount; i++) {
     }
 
     private void addCustomWidgetToGrid(String prefix, View widgetView, int currentScreen) {
+        WidgetAppearance.apply(widgetView);
         logCustomLayout("addCustomWidgetToGrid called: prefix=" + prefix + ", screen=" + currentScreen);
         if (getContext() instanceof Launcher) {
             Workspace workspace = ((Launcher) getContext()).getWorkspace();

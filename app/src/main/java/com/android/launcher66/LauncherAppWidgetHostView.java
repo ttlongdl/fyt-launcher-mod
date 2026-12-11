@@ -60,6 +60,7 @@ public class LauncherAppWidgetHostView extends AppWidgetHostView implements Touc
 
     public LauncherAppWidgetHostView(Context context, Launcher launcher) {
         super(context);
+        WidgetAppearance.apply(this);
         // The task queues the content for the main thread as it ends: a fit posted after it runs
         // on the new content (updateAppWidget() returns before it is there).
         setExecutor(task -> APPLY_EXECUTOR.execute(() -> {

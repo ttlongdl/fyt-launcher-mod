@@ -280,7 +280,9 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListHolder>
 
         applyTileMetrics(appListHolder);
 
-        if ("com.android.launcher66.settings.SettingsActivity".equals(appListBean.className)) {
+        if (TextUtils.isEmpty(appListBean.packageName) || TextUtils.isEmpty(appListBean.className)) {
+            appListHolder.mAppIcon.setImageBitmap(appListBean.icon);
+        } else if ("com.android.launcher66.settings.SettingsActivity".equals(appListBean.className)) {
             appListHolder.mAppIcon.setImageBitmap(IconAppearance.render(getSettingsIconBitmap()));
         } else {
             appListHolder.mAppIcon.setImageBitmap(IconAppearance.render(appListBean.icon));
