@@ -79,13 +79,13 @@ jobs:
           path: app/build/outputs/apk/standard/debug/*.apk
           if-no-files-found: warn
 
-      - name: Build (fyt release mod1)
+      - name: Build (fyt release mod2)
         run: bash ./gradlew :app:assembleFytRelease --stacktrace
 
-      - name: Upload the APK (fyt release mod1)
+      - name: Upload the APK (fyt release mod2)
         uses: actions/upload-artifact@v4
         with:
-          name: fyt-release-appearance-mod1
+          name: fyt-release-appearance-mod2
           path: app/build/outputs/apk/fyt/release/*.apk
           if-no-files-found: error
 
