@@ -439,6 +439,12 @@ public class AppsCustomizePagedView extends PagedViewWithDraggableItems implemen
                         int minSpanX = Math.min(spanXY[0], minSpanXY[0]);
                         int minSpanY = Math.min(spanXY[1], minSpanXY[1]);
                         if (minSpanX <= (int) grid.numColumns && minSpanY <= (int) grid.numRows) {
+                            // Explicitly expose our own Drive Info widget without enabling legacy FYT widgets.
+                            if (widget.provider.getPackageName().equals(mLauncher.getPackageName())
+                                    && widget.provider.getClassName().equals("com.syu.widget.DriveInfoProvider")) {
+                                next.add(widget);
+                                continue;
+                            }
                             Boolean bFlag = true;
                             if (!LauncherApplication.sApp.getResources().getBoolean(R.bool.apps_widget_design) && widget.provider.getPackageName() != null && widget.provider.getPackageName().contains("com.android.launcher")) {
                                 bFlag = false;
