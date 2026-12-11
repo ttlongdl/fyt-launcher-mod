@@ -4782,6 +4782,8 @@ out:            for (int i = x; i < x + spanX - 1 && x < xCount; i++) {
             if (!selectedBackground.equals("bg_custom")) {
                 placeholder.setBackgroundResource(getResId(selectedBackground));
             }
+            // Match the PiP surface radius; do not change the selected background.
+            WidgetAppearance.apply(placeholder);
 
             handleConflictingViews(startCell[0], startCell[1], spanX, spanY);
 
