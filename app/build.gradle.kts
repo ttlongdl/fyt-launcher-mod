@@ -30,7 +30,7 @@ android {
         // 1.2.1 -> 10201; every release gets a higher versionCode automatically.
         // A higher versionCode in /oem/priv-app makes the system drop an older /data/app update.
         versionCode = appVersionName.split(".").map(String::toInt)
-            .let { (major, minor, patch) -> major * 10_000 + minor * 100 + patch } + 6 // appearance mod3b1; keep numeric upstream versionName
+            .let { (major, minor, patch) -> major * 10_000 + minor * 100 + patch } + 7 // appearance mod4a; keep numeric upstream versionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

@@ -158,12 +158,20 @@ public class LauncherAppWidgetHostView extends AppWidgetHostView implements Touc
      * and position (touch, drag and the resize frame go by it) and clips what spills over.
      * Set for each widget by the user from its resize frame (see WidgetFit).
      */
+    private DriveInfoController driveInfo;
     private boolean mFitContent;
     private final Runnable mFitRunnable = this::applyFit;
 
     @Override
     public void setAppWidget(int appWidgetId, AppWidgetProviderInfo info) {
         super.setAppWidget(appWidgetId, info);
+        if (driveInfo != null) { driveInfo.dispose(); driveInfo = null; }
+        if (info != null && info.provider != null
+                && info.provider.getPackageName().equals(getContext().getPackageName())
+                && info.provider.getClassName().equals("com.syu.widget.DriveInfoProvider")) {
+            driveInfo = new DriveInfoController(this);
+            driveInfo.refresh();
+        }
         setFitContent(WidgetFit.isOn(getContext(), appWidgetId));
     }
 

@@ -585,5 +585,10 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <receiver android:name="com.syu.widget.DriveInfoProvider" android:exported="false"
+            android:label="Drive Info" android:icon="@drawable/fyt_ic_date">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/drive_info_provider"/>
+        </receiver>
     </application>
 </manifest>

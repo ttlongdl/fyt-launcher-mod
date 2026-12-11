@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/drive_info_root" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical"
+    android:gravity="center" android:padding="8dp" android:background="@drawable/bg_custom">
+    <TextView android:id="@+id/drive_title" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:gravity="center" android:text="DRIVE" android:textColor="#ffffff"
+        android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="16sp" android:autoSizeStepGranularity="1sp"/>
+    <TextView android:id="@+id/drive_speed" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="3" android:gravity="center" android:text="—" android:textColor="#ffffff"
+        android:fontFamily="sans-serif-light" android:includeFontPadding="false" android:maxLines="1"
+        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp" android:autoSizeMaxTextSize="72sp" android:autoSizeStepGranularity="1sp"/>
+    <TextView android:id="@+id/drive_unit" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:gravity="center" android:text="km/h" android:textColor="#ffffff"
+        android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="18sp" android:autoSizeStepGranularity="1sp"/>
+    <TextView android:id="@+id/drive_altitude" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1.3" android:gravity="center" android:text="Độ cao  —" android:textColor="#ffffff"
+        android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="22sp" android:autoSizeStepGranularity="1sp"/>
+    <TextView android:id="@+id/drive_heading" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1.3" android:gravity="center" android:text="Hướng  —" android:textColor="#ffffff"
+        android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="22sp" android:autoSizeStepGranularity="1sp"/>
+    <TextView android:id="@+id/drive_status" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:gravity="center" android:text="GPS waiting" android:textColor="#ffffff"
+        android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="8sp" android:autoSizeMaxTextSize="13sp" android:autoSizeStepGranularity="1sp"/>
+</LinearLayout>
