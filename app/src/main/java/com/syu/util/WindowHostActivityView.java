@@ -172,6 +172,7 @@ public class WindowHostActivityView {
         ensureLoaded();
         Object av = sActivityView == WindowHostVdView.class ? new WindowHostVdView(ctx) : newInstanceRaw(ctx);
         installImeCrashGuard(av);
+        if (!isHosted(av)) PipAppearance.install(asView(av));
         synchronized (sLiveAvs) { sLiveAvs.add(av); }
         return av;
     }
