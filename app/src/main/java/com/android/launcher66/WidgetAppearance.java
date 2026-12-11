@@ -6,8 +6,8 @@ import android.view.ViewOutlineProvider;
 
 /** Presentation only: no changes to widget geometry, background or touch handling. */
 final class WidgetAppearance {
-    private static final float RADIUS_DP = 20f;
-    private static final float MAX_RADIUS_FRACTION = 0.12f;
+    private static final float RADIUS_DP = 30f;
+    private static final float MAX_RADIUS_FRACTION = 0.25f;
 
     private static final ViewOutlineProvider OUTLINE = new ViewOutlineProvider() {
         @Override

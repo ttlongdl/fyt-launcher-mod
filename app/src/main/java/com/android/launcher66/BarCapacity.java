@@ -150,18 +150,19 @@ public final class BarCapacity {
                                      boolean userLayout, boolean widgetBar) {
         boolean portrait = orientation == Configuration.ORIENTATION_PORTRAIT;
         boolean widgetMode = userLayout && widgetBar;
-        int min = minBottomSlots(portrait, widgetMode);
-
-        int available = bottomRecyclerWidth(portrait, widgetMode);
+        // Appearance mod: keep the eight original shortcut rows in the full-width dock.
+        // Compact widget-bar mode retains its original capacity calculation.
+        if (!widgetMode) {
+            return DEFAULT_BOTTOM_ROWS;
+        }
+        int min = minBottomSlots(portrait, true);
+        int available = bottomRecyclerWidth(portrait, true);
         int iconSize = bottomIconSize(prefs, portrait, userLayout);
         int capacity = min;
         if (available > 0 && iconSize > 0) {
             capacity = (int) Math.floor(available / (iconSize * MIN_SLOT_PITCH) + CAPACITY_EPSILON);
             capacity = Math.max(min, Math.min(MAX_BOTTOM_SLOTS, capacity));
         }
-        logOnce(false, "bottom: " + (portrait ? "portrait" : "landscape") + (widgetMode ? " widget" : " plain")
-                + " available=" + available + " icon=" + iconSize + " pitch=" + MIN_SLOT_PITCH
-                + " min=" + min + " capacity=" + capacity);
         return capacity;
     }
 
