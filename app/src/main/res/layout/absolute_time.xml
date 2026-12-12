@@ -8,7 +8,7 @@
     <com.google.android.flexbox.FlexboxLayout
         android:id="@+id/ll_time"
         android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         app:flexWrap="nowrap"
         app:flexDirection="row"
         app:justifyContent="space_around"
@@ -17,16 +17,21 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraint_layout_clock"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            app:layout_flexBasisPercent="70%"
+            android:layout_height="match_parent"
+            app:layout_flexBasisPercent="62%"
             app:layout_flexGrow="0"
             app:layout_flexShrink="0">
 
-            <com.fyt.widget.DigitClock
-                android:id="@+id/digit_clock"
-                android:layout_width="wrap_content"
-                android:layout_height="0dp"
-                app:layout_constraintDimensionRatio="1:1"
+            <TextClock
+                android:id="@+id/carplay_large_clock"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:format12Hour="HH:mm" android:format24Hour="HH:mm"
+                android:gravity="center" android:includeFontPadding="false"
+                android:textColor="@android:color/white" android:fontFamily="sans-serif-medium"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp"
+                android:autoSizeMaxTextSize="90sp" android:autoSizeStepGranularity="1sp"
+                android:singleLine="true"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -37,24 +42,23 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraint_layout_date"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            app:layout_flexBasisPercent="30%"
+            android:layout_height="match_parent"
+            app:layout_flexBasisPercent="38%"
             app:layout_flexGrow="0"
             app:layout_flexShrink="0">
 
             <com.google.android.flexbox.FlexboxLayout     
-                android:layout_width="wrap_content"
-                android:layout_height="0dp"
-                app:layout_constraintDimensionRatio="1:1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:flexDirection="column"
-                app:justifyContent="space_evenly" >
+                app:justifyContent="center" app:alignItems="flex_start" >
 
                 <com.fyt.widget.Date
-                    android:textSize="0sp"
+                    android:textSize="0sp" android:textStyle="bold"
                     android:textColor="@android:color/white"
                     android:id="@+id/date"
                     android:layout_width="wrap_content"
@@ -63,7 +67,7 @@
                     android:singleLine="true" />
 
                 <com.fyt.widget.WeekDay
-                    android:textSize="0sp"
+                    android:textSize="0sp" android:textStyle="bold"
                     android:textColor="@android:color/white"
                     android:id="@+id/curWeek"
                     android:layout_width="wrap_content"

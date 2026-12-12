@@ -4553,6 +4553,8 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
 
     public void initDateWidgetView(View dateWidgeView) {
         if (dateWidgeView != null) {
+            android.widget.TextClock clock = dateWidgeView.findViewById(R.id.carplay_large_clock);
+            if (clock != null) clock.setTextColor(mPrefs.getBoolean(Keys.BLACK_WIDGETS, false) ? android.graphics.Color.BLACK : android.graphics.Color.WHITE);
             putCustomView(Config.WS_Time, dateWidgeView.findViewById(ResValue.getInstance().ll_time));
             if (getCustomView(Config.WS_Time) != null) {
                 getCustomView(Config.WS_Time).setOnClickListener(this);
