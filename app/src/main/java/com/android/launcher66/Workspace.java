@@ -1003,8 +1003,9 @@ public class Workspace extends SmoothPagedView
             // toggleBottomBar(): hideNormalBottomBar() collapses iv_list_bg, and the XML size of
             // every bar view must be captured before anything overrides it.
             applyResizableBottomBar("createUserPage");
+            if (CarPlayDock.enabled(mPrefs)) hideCarPlayBottomViews();
 
-            autoHideBottomBar = mPrefs.getBoolean(Keys.AUTO_HIDE_BOTTOM_BAR, false);
+            autoHideBottomBar = !CarPlayDock.enabled(mPrefs) && mPrefs.getBoolean(Keys.AUTO_HIDE_BOTTOM_BAR, false);
             // Without the left bar there is no collapsed button: the bar is revealed through the
             // edge handle (BottomBarEdgeHandle), which updateEdgeHandle() shows and hides.
             mEdgeHandleMode = autoHideBottomBar && !leftBar;
@@ -1332,6 +1333,7 @@ public class Workspace extends SmoothPagedView
         if (mPrefs == null) {
             mPrefs = PreferenceManager.getDefaultSharedPreferences(getContext());
         }
+        if (CarPlayDock.enabled(mPrefs)) return 0;
         boolean portrait = orientation == Configuration.ORIENTATION_PORTRAIT;
         boolean resizableBottomBar = mPrefs.getBoolean(Keys.RESIZABLE_BOTTOM_BAR, false);
         if (!resizableBottomBar) {
@@ -1381,6 +1383,7 @@ public class Workspace extends SmoothPagedView
      * @return true if any LayoutParams changed.
      */
     public boolean applyResizableBottomBar(String source) {
+        if (CarPlayDock.enabled(PreferenceManager.getDefaultSharedPreferences(getContext()))) return false;
         final View barRoot = workspaceView;
         if (barRoot == null || mLauncher == null) {
             return false;
@@ -1536,6 +1539,7 @@ public class Workspace extends SmoothPagedView
     }
 
     public void toggleBottomBar() {
+        if (CarPlayDock.enabled(PreferenceManager.getDefaultSharedPreferences(getContext()))) return;
         synchronized (overlayLock) {
             // Prevent multiple simultaneous calls
             if (isOverlayAnimating) {
@@ -1568,6 +1572,7 @@ public class Workspace extends SmoothPagedView
     }
 
     public void hideBottomBar() {
+        if (CarPlayDock.enabled(PreferenceManager.getDefaultSharedPreferences(getContext()))) return;
         hideNormalBottomBar(getCollapsedBarWidth());
         hideOverlayBottomBar();
     }
@@ -1578,6 +1583,18 @@ public class Workspace extends SmoothPagedView
             return (int) (0.071 * Launcher.screenWidth);
         }
         return Launcher.calculatedLeftBarWidth;
+    }
+
+    private void hideCarPlayBottomViews() {
+        if (workspaceView == null) return;
+        int[] ids = {R.id.iv_list_bg, R.id.recycler_view, R.id.rl_allapps,
+                R.id.show_bar, R.id.rl_music_two, R.id.bar_widget_date, R.id.bar_widget_weather};
+        for (int id : ids) {
+            View v = workspaceView.findViewById(id);
+            if (v != null) v.setVisibility(View.GONE);
+        }
+        mEdgeHandleMode = false;
+        releaseEdgeHandle();
     }
 
     private void hideInlineBarWidgets() {
@@ -1667,6 +1684,7 @@ public class Workspace extends SmoothPagedView
     }
 
     private void showOverlayBottomBar() {
+        if (CarPlayDock.enabled(PreferenceManager.getDefaultSharedPreferences(getContext()))) return;
         synchronized (overlayLock) {
             if (overlayBottomBar != null) {
                 if (isOverlayShowing) {

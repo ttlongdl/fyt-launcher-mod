@@ -54,6 +54,7 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListHolder>
     private SharedPreferences mPrefs;
     private Bitmap mSettingsIconBitmap;
     private long mDataSignature;
+    private final boolean verticalDock;
 
     /**
      * Slot the picker was opened for. Set BEFORE the dialog is shown and consumed exactly
@@ -72,6 +73,11 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListHolder>
     private View mPickerRetryHost;
 
     public AppListAdapter(Launcher mLauncher, List<AppListBean> mData) {
+        this(mLauncher, mData, false);
+    }
+
+    public AppListAdapter(Launcher mLauncher, List<AppListBean> mData, boolean verticalDock) {
+        this.verticalDock = verticalDock;
         this.mPrefs = PreferenceManager.getDefaultSharedPreferences(mLauncher);
         this.mData = mData;
         this.mLauncher = mLauncher;
@@ -257,7 +263,7 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListHolder>
 
     @Override
     public int getItemCount() {
-        return this.mData == null ? 0 : this.mData.size();
+        return this.mData == null ? 0 : verticalDock ? Math.min(com.android.launcher66.CarPlayDock.APP_COUNT, this.mData.size()) : this.mData.size();
     }
 
     @Override
@@ -270,6 +276,16 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListHolder>
 
     @Override
     public AppListHolder onCreateViewHolder(final ViewGroup viewGroup, final int viewType) {
+        if (verticalDock) {
+            android.widget.FrameLayout tile = new android.widget.FrameLayout(mLauncher);
+            tile.setLayoutParams(new RecyclerView.LayoutParams(-1, -2));
+            android.widget.ImageView icon = new android.widget.ImageView(mLauncher);
+            icon.setId(R.id.cycler_app_icon);
+            icon.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+            android.widget.FrameLayout.LayoutParams ip = new android.widget.FrameLayout.LayoutParams(1, 1, android.view.Gravity.CENTER);
+            tile.addView(icon, ip);
+            return new AppListHolder(tile);
+        }
         return new AppListHolder(
                 LayoutInflater.from(this.mLauncher).inflate(R.layout.item_app_list, viewGroup, false));
     }
@@ -278,7 +294,7 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListHolder>
     public void onBindViewHolder(final AppListHolder appListHolder, int position) {
         final AppListBean appListBean = this.mData.get(position);
 
-        applyTileMetrics(appListHolder);
+        if (!verticalDock) applyTileMetrics(appListHolder);
 
         if (TextUtils.isEmpty(appListBean.packageName) || TextUtils.isEmpty(appListBean.className)) {
             appListHolder.mAppIcon.setImageBitmap(appListBean.icon);

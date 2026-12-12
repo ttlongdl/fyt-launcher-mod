@@ -549,7 +549,7 @@ public class Helpers {
         if (screenToCompare == -1 || screenToCompare == 0) {
             float bottomBarTop = bar.barTop;
             
-            if (!autoHideBottomBar) {
+            if (!autoHideBottomBar && bar.barHeight > 0) {
                 // Full width bottom bar, with and without the left bar
                 bottomBarRect = new RectF(0, bottomBarTop, bar.rootWidth, bar.rootHeight);
             }
@@ -1159,6 +1159,7 @@ public class Helpers {
     private static int getBottomBarHeight(SharedPreferences prefs, int orientation,
                                           int rootWidth, int rootHeight) {
         boolean portrait = orientation == Configuration.ORIENTATION_PORTRAIT;
+        if (com.android.launcher66.CarPlayDock.enabled(prefs)) return 0;
         boolean resizableBottomBar = prefs.getBoolean(Keys.RESIZABLE_BOTTOM_BAR, false);
         if (!resizableBottomBar) {
             if (portrait) {

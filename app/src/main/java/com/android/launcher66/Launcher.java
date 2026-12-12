@@ -1853,7 +1853,7 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
             // Only feeds calculatedLeftBarWidth (the collapsed auto-hide button width), not the bar
             // itself: left as is. The left bar's HEIGHT follows the bar through its XML constraint
             // (rl_left_bar -> top of iv_list_bg); the bar height is getBottomBarHeight().
-            int bottombarHeight = (int) (screenHeight * 0.142f);
+            int bottombarHeight = CarPlayDock.enabled(mPrefs != null ? mPrefs : PreferenceManager.getDefaultSharedPreferences(this)) ? 0 : (int) (screenHeight * 0.142f);
             calculatedLeftBarWidth = calculateDimension(orientationDimension - bottombarHeight , 7.1);
             orientedWidth = screenWidth;
         } else {
@@ -3468,6 +3468,7 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
         SharedPreferences prefs = mPrefs != null ? mPrefs : PreferenceManager.getDefaultSharedPreferences(this);
         boolean portrait = getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT;
         int statusBarHeight = portrait ? 0 : getStatusBarHeight();
+        if (CarPlayDock.enabled(prefs)) return 0;
         return BottomBarDimensions.computeBarHeight(prefs, portrait, screenWidth, screenHeight, statusBarHeight);
     }
 
@@ -8909,7 +8910,14 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
 
         /** The capacity stored for the orientation; BarCapacity.MIN_LEFT_SLOTS before the first measure. */
         static int loadCapacity(Context context, boolean portrait) {
-            return BarCapacity.MIN_LEFT_SLOTS;
+            try {
+                int stored = context.getApplicationContext()
+                        .getSharedPreferences(LM_PREFS, Context.MODE_PRIVATE)
+                        .getInt(portrait ? KEY_CAPACITY_PORT : KEY_CAPACITY_LAND, BarCapacity.MIN_LEFT_SLOTS);
+                return Math.max(BarCapacity.MIN_LEFT_SLOTS, Math.min(BarCapacity.LEFT_MEMORY, stored));
+            } catch (Exception e) {
+                return BarCapacity.MIN_LEFT_SLOTS;
+            }
         }
 
         private void storeCapacity(int capacity) {

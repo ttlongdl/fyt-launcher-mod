@@ -76,6 +76,7 @@ final class LauncherAppBars {
     RecyclerView mRecyclerView;
 
     LeftAppListAdapter mLeftAppListAdapter;
+    private AppListAdapter mCarPlayAdapter;
 
     List<AppListBean> mLeftAppListData;
 
@@ -207,6 +208,7 @@ final class LauncherAppBars {
      * the bar showed before. Pure, so it can be asked before anything is measured.
      */
     int bottomCapacity(boolean currentUserLayout, boolean currentWidgetBar) {
+        if (CarPlayDock.enabled(mLauncher.mPrefs)) return BarCapacity.DEFAULT_BOTTOM_ROWS;
         return BarCapacity.bottomCapacity(mLauncher.mPrefs, mLauncher.orientation,
                 currentUserLayout, currentWidgetBar);
     }
@@ -606,7 +608,7 @@ final class LauncherAppBars {
         Log.d(Launcher.TAG, "setupRecyclerView started");
 
         // Force visibility
-        recyclerView.setVisibility(View.VISIBLE);
+        recyclerView.setVisibility(CarPlayDock.enabled(mLauncher.mPrefs) ? View.GONE : View.VISIBLE);
 
         // Do not recreate the LayoutManager if the correct one is already attached —
         // setLayoutManager() detaches all children and causes a visible flicker.
@@ -695,6 +697,10 @@ final class LauncherAppBars {
         Log.d(Launcher.TAG, "Setting up left RecyclerView");
 
         mLeftRecyclerView.setVisibility(View.VISIBLE);
+        if (CarPlayDock.enabled(mLauncher.mPrefs)) {
+            setupCarPlayRecycler(mLeftRecyclerView);
+            return;
+        }
 
         // Initialize adapter FIRST, before any layout might occur
         if (mLeftAppListAdapter == null) {
@@ -823,7 +829,27 @@ final class LauncherAppBars {
         return signature;
     }
 
+    private void setupCarPlayRecycler(RecyclerView recycler) {
+        if (mCarPlayAdapter == null) mCarPlayAdapter = new AppListAdapter(mLauncher, mAppListData, true);
+        if (!(recycler.getLayoutManager() instanceof CarPlayLayoutManager)) {
+            recycler.setLayoutManager(new CarPlayLayoutManager(mLauncher));
+        }
+        clearRecyclerDecorations(recycler);
+        recycler.setPadding(0, 0, 0, 0);
+        recycler.setItemAnimator(null);
+        if (recycler.getAdapter() != mCarPlayAdapter) recycler.setAdapter(mCarPlayAdapter);
+        mCarPlayAdapter.notifyDataSetChanged(mAppListData);
+        View drawer = mLauncher.mWorkspace.findViewById(R.id.carplay_drawer);
+        if (drawer != null) drawer.setOnClickListener(v -> mLauncher.onClickAllAppsButton());
+    }
+
+    private void syncCarPlayDock() {
+        if (mCarPlayAdapter != null && CarPlayDock.enabled(mLauncher.mPrefs))
+            mCarPlayAdapter.notifyDataSetChanged(mAppListData);
+    }
+
     void initializeLeftAppData() {
+        if (CarPlayDock.enabled(mLauncher.mPrefs)) return;
         if (mApplyingBarSnapshot) {
             applyLeftBarSnapshot();
             return;
@@ -1110,6 +1136,7 @@ final class LauncherAppBars {
         }
         mAppListData = beans;
         mAppListAdapter.notifyDataSetChanged(mAppListData);
+            syncCarPlayDock();
     }
 
     /** The left bar from its snapshot; same rules as applyBottomBarSnapshot(). */
@@ -1501,6 +1528,7 @@ final class LauncherAppBars {
         if (mAppListAdapter != null && safeToUpdate) {
             mAppListData = nextAppListData;
             mAppListAdapter.notifyDataSetChanged(mAppListData);
+            syncCarPlayDock();
             mLastAppListSourceSignature = sourceSignature;
             saveBottomBarSnapshot(appData, mLauncher.userLayout, mLauncher.widgetBar, capacity, bottomSnapshot);
         } else if (!safeToUpdate) {
@@ -1622,6 +1650,7 @@ final class LauncherAppBars {
         if (safeToUpdate && mAppListAdapter != null) {
             mAppListData = nextAppListData;
             mAppListAdapter.notifyDataSetChanged(mAppListData);
+            syncCarPlayDock();
             mLastAppListSourceSignature = sourceSignature;
             saveBottomBarSnapshot(data, mLauncher.userLayout, mLauncher.widgetBar, capacity, bottomSnapshot);
         } else if (!safeToUpdate) {
@@ -1630,6 +1659,7 @@ final class LauncherAppBars {
     }
 
     public void refreshLeftCycle(AppListBean bean) {
+        if (CarPlayDock.enabled(mLauncher.mPrefs)) return;
         mLauncher.userLayout = mLauncher.mPrefs.getBoolean(Keys.USER_LAYOUT, false);
         mLauncher.leftBar = mLauncher.mPrefs.getBoolean(Keys.LEFT_BAR, false);
         if (!(mLauncher.userLayout && mLauncher.leftBar || !mLauncher.userLayout)) return;
@@ -1721,6 +1751,7 @@ final class LauncherAppBars {
     }
 
     public void refreshLeftBar(@Nullable List<LeftAppMultiple> leftAppData) {
+        if (CarPlayDock.enabled(mLauncher.mPrefs)) return;
         mLauncher.userLayout = mLauncher.mPrefs.getBoolean(Keys.USER_LAYOUT, false);
         mLauncher.leftBar = mLauncher.mPrefs.getBoolean(Keys.LEFT_BAR, false);
         if (!(mLauncher.userLayout && mLauncher.leftBar || !mLauncher.userLayout)) return;
@@ -1923,6 +1954,7 @@ final class LauncherAppBars {
         mAppListData = next;
         if (mAppListAdapter != null) {
             mAppListAdapter.notifyDataSetChanged(mAppListData);
+            syncCarPlayDock();
         }
         mLastAppListSourceSignature = Long.MIN_VALUE;
         Log.d(Launcher.TAG, "pruneBottomBarBeans: slots emptied after uninstall of " + packageNames);
@@ -2088,6 +2120,7 @@ final class LauncherAppBars {
     }
 
     public void enableRecycler() {
+        if (CarPlayDock.enabled(mLauncher.mPrefs)) return;
         if (mRecyclerView != null) {
             mRecyclerView.setEnabled(true);
             mRecyclerView.setClickable(true);
