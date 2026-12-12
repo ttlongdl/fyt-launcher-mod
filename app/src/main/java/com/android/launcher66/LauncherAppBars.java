@@ -852,7 +852,13 @@ final class LauncherAppBars {
         if (recycler.getAdapter() != mCarPlayAdapter) recycler.setAdapter(mCarPlayAdapter);
         mCarPlayAdapter.notifyDataSetChanged(mAppListData);
         View drawer = mLauncher.mWorkspace.findViewById(R.id.carplay_drawer);
-        if (drawer != null) drawer.setOnClickListener(v -> mLauncher.onClickAllAppsButton());
+        if (drawer != null) {
+            drawer.setOnClickListener(v -> mLauncher.onClickAllAppsButton());
+            drawer.setOnLongClickListener(v -> {
+                CarPlayRecents.open(mLauncher);
+                return true;
+            });
+        }
     }
 
     private void syncCarPlayDock() {
