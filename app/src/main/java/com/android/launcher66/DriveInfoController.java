@@ -124,7 +124,11 @@ final class DriveInfoController implements LocationListener, View.OnAttachStateC
         boolean fresh = fix != null && SystemClock.elapsedRealtimeNanos() >= fix.getElapsedRealtimeNanos()
                 && SystemClock.elapsedRealtimeNanos() - fix.getElapsedRealtimeNanos() <= 10000000000L;
         float rawKmh = fresh && fix.hasSpeed() ? Math.max(0f, fix.getSpeed() * 3.6f) : Float.NaN;
-        String speed = Float.isNaN(rawKmh) ? "—" : String.valueOf(Math.round(rawKmh >= 10f ? rawKmh + 5f : rawKmh));
+        // Calibrate the displayed integer speed against the vehicle cluster.
+        // Keep the original GPS speed for all other calculations.
+        int roundedKmh = Math.round(rawKmh);
+        int offsetKmh = roundedKmh >= 31 ? 4 : roundedKmh >= 16 ? 3 : 0;
+        String speed = Float.isNaN(rawKmh) ? "—" : String.valueOf(roundedKmh + offsetKmh);
         String altitude = fresh && fix.hasAltitude() ? String.format(Locale.US, "%.0f m", fix.getAltitude()) : "—";
         String heading = "—";
         if (fresh && fix.hasBearing() && fix.hasSpeed() && fix.getSpeed() >= 1f) {
