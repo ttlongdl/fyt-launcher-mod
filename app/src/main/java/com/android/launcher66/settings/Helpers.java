@@ -1105,8 +1105,8 @@ public class Helpers {
     }
 
     private static BarGeometry getBarGeometry(SharedPreferences prefs, int orientation) {
-        int statusBarHeight = BottomBarDimensions.getStatusBarHeight(
-                LauncherApplication.sApp.getResources());
+        int statusBarHeight = com.android.launcher66.CarPlayDock.enabled(prefs) ? 0
+                : BottomBarDimensions.getStatusBarHeight(LauncherApplication.sApp.getResources());
         int rootWidth = BottomBarDimensions.getBarRootWidth(Launcher.screenWidth);
         int rootHeight = BottomBarDimensions.getBarRootHeight(Launcher.screenHeight, statusBarHeight);
         int barHeight = getBottomBarHeight(prefs, orientation, rootWidth, rootHeight);

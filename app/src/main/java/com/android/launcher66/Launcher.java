@@ -3451,7 +3451,9 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
         return ""; 
     }
 
-    public int getStatusBarHeight() { 
+    public int getStatusBarHeight() {
+          // CarPlay fullscreen removes the top inset from dashboard coordinates.
+          if (CarPlayDock.enabled(mPrefs)) return 0; 
           int result = 0;
           int resourceId = getResources().getIdentifier("status_bar_height", "dimen", "android");
           if (resourceId > 0) {
