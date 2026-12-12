@@ -4368,7 +4368,7 @@ out:            for (int i = x; i < x + spanX - 1 && x < xCount; i++) {
             int radioScreen = prefs.getInt(Keys.RADIO_SCREEN, 1) - 1;
             if (currentPageIndex == radioScreen && !isCustomElementAttachedOrPending(mUserRadioWidget)) {
                 logCustomLayout("Creating RADIO widget for page " + currentPageIndex);
-                mUserRadioWidget = mLauncher.getLayoutInflater().inflate(R.layout.absolute_radio, null);
+                mUserRadioWidget = mLauncher.getLayoutInflater().inflate(R.layout.widget_drive_info, null);
                 if (!selectedBackground.equals("bg_custom")) {
                     mUserRadioWidget.setBackgroundResource(getResId(selectedBackground));
                 }
@@ -4460,11 +4460,7 @@ out:            for (int i = x; i < x + spanX - 1 && x < xCount; i++) {
                     width = topRightX - topLeftX;
                     height = bottomLeftY - topLeftY;
 
-                    setCalculatedTextSizeAndColor(widgetView, R.id.tv_unit, mLauncher.widgetTextSizeBasic);
-                    setCalculatedTextSizeAndColor(widgetView, R.id.tv_band, mLauncher.widgetTextSizeBasic);
-                    setCalculatedTextSizeAndColor(widgetView, R.id.tv_freq, mLauncher.radioTextFrequency);
-                    setCalculatedButtonSizes(widgetView, R.id.radio_btn_prev, mLauncher.radioButtonWidth, mLauncher.radioButtonHeight);
-                    setCalculatedButtonSizes(widgetView, R.id.radio_btn_next, mLauncher.radioButtonWidth, mLauncher.radioButtonHeight);
+                    // Drive Info uses autosizing text within the existing radio rectangle.
                     break;
 
                 default:
@@ -4543,8 +4539,10 @@ out:            for (int i = x; i < x + spanX - 1 && x < xCount; i++) {
                             mLauncher.preSetMusicWidgets();
                             break;
                         case "radio":
-                            mLauncher.initRadioWidgetView(widgetView);
-                            mLauncher.bindRadioWidgetOnclickListener();
+                            // Reuse radio placement only; never bind radio UI or MCU buttons.
+                            if (isViewAttachedToThisCellLayout(widgetView)) {
+                                DriveInfoController.attachNative(widgetView);
+                            }
                             break;
                     }
                 } finally {

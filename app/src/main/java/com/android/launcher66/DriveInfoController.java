@@ -17,14 +17,29 @@ import java.util.Locale;
 /** Live local GPS readout. One listener per attached Drive Info host, no service or network. */
 final class DriveInfoController implements LocationListener, View.OnAttachStateChangeListener {
     private final View host;
+    private final boolean nativeWidget;
     private final LocationManager manager;
     private boolean listening, disposed;
     private Location fix;
     private String status = "GPS waiting";
     private final Runnable tick = this::refresh;
 
-    DriveInfoController(View host) {
+    DriveInfoController(View host) { this(host, false); }
+
+    static void attachNative(View view) {
+        Object existing = view.getTag(R.id.drive_info_root);
+        if (existing instanceof DriveInfoController) {
+            ((DriveInfoController) existing).refresh();
+            return;
+        }
+        DriveInfoController controller = new DriveInfoController(view, true);
+        view.setTag(R.id.drive_info_root, controller);
+        controller.refresh();
+    }
+
+    private DriveInfoController(View host, boolean nativeWidget) {
         this.host = host;
+        this.nativeWidget = nativeWidget;
         manager = (LocationManager) host.getContext().getSystemService(Context.LOCATION_SERVICE);
         host.addOnAttachStateChangeListener(this);
     }
@@ -98,7 +113,7 @@ final class DriveInfoController implements LocationListener, View.OnAttachStateC
         if (root == null) return;
         android.content.SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(host.getContext());
         String bg = prefs.getString(Keys.WIDGETS_SELECTED_BACKGROUND, "bg_custom");
-        if (!bg.equals(root.getTag())) {
+        if (!nativeWidget && !bg.equals(root.getTag())) {
             int res = 0;
             try { res = R.drawable.class.getDeclaredField(bg).getInt(null); }
             catch (Exception ignored) {}
@@ -107,7 +122,8 @@ final class DriveInfoController implements LocationListener, View.OnAttachStateC
         }
         boolean fresh = fix != null && SystemClock.elapsedRealtimeNanos() >= fix.getElapsedRealtimeNanos()
                 && SystemClock.elapsedRealtimeNanos() - fix.getElapsedRealtimeNanos() <= 10000000000L;
-        String speed = fresh && fix.hasSpeed() ? String.valueOf(Math.round(Math.max(0f, fix.getSpeed() * 3.6f))) : "—";
+        float rawKmh = fresh && fix.hasSpeed() ? Math.max(0f, fix.getSpeed() * 3.6f) : Float.NaN;
+        String speed = Float.isNaN(rawKmh) ? "—" : String.valueOf(Math.round(rawKmh >= 10f ? rawKmh + 5f : rawKmh));
         String altitude = fresh && fix.hasAltitude() ? String.format(Locale.US, "%.0f m", fix.getAltitude()) : "—";
         String heading = "—";
         if (fresh && fix.hasBearing() && fix.hasSpeed() && fix.getSpeed() >= 1f) {
