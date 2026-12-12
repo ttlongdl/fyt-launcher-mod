@@ -13,7 +13,7 @@ import android.view.View;
 /** Compact live radio indicators; no Wi-Fi badge and no background service. */
 public final class CarPlayStatusView extends View {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private String network = "";
+    private int signalLevel = -1;
     private boolean bluetooth;
     private final Runnable tick = new Runnable() {
         @Override public void run() {
@@ -36,16 +36,14 @@ public final class CarPlayStatusView extends View {
         super.onDetachedFromWindow();
     }
     private void refresh() {
-        network = "";
+        signalLevel = -1;
         bluetooth = false;
         try {
             TelephonyManager tm = (TelephonyManager)getContext().getSystemService(Context.TELEPHONY_SERVICE);
-            if (tm != null && tm.getDataState() == TelephonyManager.DATA_CONNECTED) {
-                int type = tm.getDataNetworkType();
-                if (type == TelephonyManager.NETWORK_TYPE_LTE || type == 19) network = "4G";
-                else if (type == 20) network = "5G";
-                else if (type != TelephonyManager.NETWORK_TYPE_UNKNOWN)
-                    network = "DATA";
+            if (tm != null && android.os.Build.VERSION.SDK_INT >= 28) {
+                android.telephony.SignalStrength strength = tm.getSignalStrength();
+                if (strength != null && tm.getSimState() == TelephonyManager.SIM_STATE_READY)
+                    signalLevel = Math.max(0, Math.min(4, strength.getLevel()));
             }
         } catch (RuntimeException ignored) {}
         try {
@@ -55,26 +53,31 @@ public final class CarPlayStatusView extends View {
     }
     @Override protected void onDraw(Canvas c) {
         super.onDraw(c);
-        float s = Math.min(getWidth()/64f, getHeight()/26f);
+        float density = getResources().getDisplayMetrics().density;
+        float s = Math.min(Math.min(getWidth()/64f, getHeight()/30f), density * 0.85f);
         if (s <= 0) return;
         c.save();
         c.translate(getWidth()/2f, getHeight()/2f);
         c.scale(s,s);
-        paint.setColor(Color.WHITE);
         paint.setStyle(Paint.Style.FILL);
-        paint.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-        paint.setTextSize(15);
-        paint.setTextAlign(Paint.Align.CENTER);
-        if (!network.isEmpty()) c.drawText(network, bluetooth ? -12 : 0, 5, paint);
+        float start = bluetooth ? -19 : -10;
+        for (int i = 0; i < 4; i++) {
+            paint.setColor(i < signalLevel ? Color.WHITE : 0x55FFFFFF);
+            float x = start + i * 5.5f;
+            float h = 4 + i * 3.5f;
+            c.drawRoundRect(x, 7-h, x+3.5f, 7, 0.9f, 0.9f, paint);
+        }
         if (bluetooth) {
             c.save();
-            c.translate(network.isEmpty()?0:19,0);
+            c.translate(16,0);
+            paint.setColor(Color.WHITE);
             paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(2);
+            paint.setStrokeWidth(1.5f);
             paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
             android.graphics.Path p = new android.graphics.Path();
-            p.moveTo(-6,-6); p.lineTo(6,6); p.lineTo(0,12); p.lineTo(0,-12);
-            p.lineTo(6,-6); p.lineTo(-6,6);
+            p.moveTo(-3.5f,-4); p.lineTo(4,4); p.lineTo(0,8); p.lineTo(0,-8);
+            p.lineTo(4,-4); p.lineTo(-3.5f,4);
             c.drawPath(p,paint);
             c.restore();
         }
