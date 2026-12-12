@@ -109,7 +109,8 @@ final class DriveInfoController implements LocationListener, View.OnAttachStateC
 
     private void render() {
         if (disposed) return;
-        View root = host.findViewById(R.id.drive_info_root);
+        // Native CellLayout replaces the root ID with its generated child ID.
+        View root = nativeWidget ? host : host.findViewById(R.id.drive_info_root);
         if (root == null) return;
         android.content.SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(host.getContext());
         String bg = prefs.getString(Keys.WIDGETS_SELECTED_BACKGROUND, "bg_custom");
