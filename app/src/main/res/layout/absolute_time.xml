@@ -7,7 +7,7 @@
         android:padding="8dp">
         <TextClock android:id="@+id/carplay_large_clock"
             android:layout_width="match_parent" android:layout_height="0dp"
-            android:layout_weight="1.7"
+            android:layout_weight="1.55"
             android:format12Hour="HH:mm" android:format24Hour="HH:mm"
             android:gravity="center" android:includeFontPadding="false"
             android:textColor="@android:color/white" android:fontFamily="sans-serif-medium"
@@ -16,12 +16,12 @@
             android:autoSizeMaxTextSize="60sp" android:autoSizeStepGranularity="1sp"/>
         <com.fyt.widget.Date android:id="@+id/date"
             android:layout_width="match_parent" android:layout_height="0dp"
-            android:layout_weight="0.65" android:gravity="center"
+            android:layout_weight="0.78" android:gravity="center"
             android:includeFontPadding="false" android:textSize="0sp"
             android:textColor="@android:color/white" android:textStyle="bold" android:singleLine="true"/>
         <com.fyt.widget.WeekDay android:id="@+id/curWeek"
             android:layout_width="match_parent" android:layout_height="0dp"
-            android:layout_weight="0.65" android:gravity="center"
+            android:layout_weight="0.78" android:gravity="center"
             android:includeFontPadding="false" android:textSize="0sp"
             android:textColor="@android:color/white" android:textStyle="bold" android:singleLine="true"/>
     </LinearLayout>

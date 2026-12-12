@@ -27,7 +27,10 @@
                 android:layout_width="match_parent" android:layout_height="0dp"
                 android:layout_weight="1" android:gravity="bottom|center_horizontal"
                 android:includeFontPadding="false" android:textColor="#ffffff"
-                android:textSize="15sp" android:textStyle="bold"
+                android:textSize="16sp" android:fontFamily="sans-serif-black"
+                android:singleLine="true" android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="8sp" android:autoSizeMaxTextSize="16sp"
+                android:autoSizeStepGranularity="1sp" android:paddingStart="3dp" android:paddingEnd="3dp"
                 android:format12Hour="HH:mm" android:format24Hour="HH:mm"/>
             <com.android.launcher66.CarPlayStatusView
                 android:layout_width="match_parent" android:layout_height="0dp"

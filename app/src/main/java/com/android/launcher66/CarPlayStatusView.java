@@ -54,7 +54,7 @@ public final class CarPlayStatusView extends View {
     @Override protected void onDraw(Canvas c) {
         super.onDraw(c);
         float density = getResources().getDisplayMetrics().density;
-        float s = Math.min(Math.min(getWidth()/64f, getHeight()/30f), density * 0.85f);
+        float s = Math.min(Math.min(getWidth()/64f, getHeight()/30f), density * 0.952f);
         if (s <= 0) return;
         c.save();
         c.translate(getWidth()/2f, getHeight()/2f);

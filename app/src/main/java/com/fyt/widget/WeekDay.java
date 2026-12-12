@@ -101,7 +101,8 @@ public class WeekDay extends AppCompatTextView implements SharedPreferences.OnSh
 
     public void setDate() {
         String mText = TimeUtil.getWeekDay(this.mContext);
-        float targetSize = Launcher.widgetTextSizeBasic;
+        final float targetSize = Launcher.widgetTextSizeBasic +
+                ((getParent() instanceof View && ((View) getParent()).findViewById(R.id.carplay_large_clock) != null) ? 2f : 0f);
         
         setText(mText);
         
