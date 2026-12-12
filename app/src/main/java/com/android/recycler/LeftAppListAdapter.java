@@ -78,14 +78,38 @@ public class LeftAppListAdapter extends RecyclerView.Adapter<LeftAppListHolder> 
         return signature;
     }
 
+    private int recentCount() {
+        return mData == null ? 0 : Math.min(4, mData.size());
+    }
+
     @Override
     public int getItemCount() {
-        return this.mData == null ? 0 : this.mData.size();
+        return recentCount() + 1;
+    }
+
+    private android.graphics.Bitmap drawerIcon;
+
+    private android.graphics.Bitmap getDrawerIcon() {
+        if (drawerIcon == null) {
+            drawerIcon = android.graphics.Bitmap.createBitmap(128, 128, android.graphics.Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas canvas = new android.graphics.Canvas(drawerIcon);
+            android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            paint.setColor(android.graphics.Color.WHITE);
+            for (int row = 0; row < 3; row++) {
+                for (int col = 0; col < 3; col++) {
+                    float x = 18 + col * 34;
+                    float y = 18 + row * 34;
+                    canvas.drawRoundRect(x, y, x + 24, y + 24, 5, 5, paint);
+                }
+            }
+        }
+        return drawerIcon;
     }
 
     @Override
     public long getItemId(int position) {
-        if (mData == null || position < 0 || position >= this.mData.size()) {
+        if (position == recentCount()) return Long.MIN_VALUE + 66L;
+        if (mData == null || position < 0 || position >= recentCount()) {
             return RecyclerView.NO_ID;
         }
         return this.mData.get(position).stableId(position);
@@ -99,7 +123,15 @@ public class LeftAppListAdapter extends RecyclerView.Adapter<LeftAppListHolder> 
 
     @Override
     public void onBindViewHolder(final LeftAppListHolder appListHolder, int position) {
+        if (position == recentCount()) {
+            appListHolder.mAppIcon.setImageBitmap(getDrawerIcon());
+            appListHolder.itemView.setContentDescription("All Apps");
+            appListHolder.itemView.setOnClickListener(v -> mLauncher.onClickAllAppsButton());
+            appListHolder.itemView.setOnLongClickListener(null);
+            return;
+        }
         final AppListBean appListBean = this.mData.get(position);
+        appListHolder.itemView.setContentDescription(appListBean.name);
         appListHolder.mAppIcon.setImageBitmap(IconAppearance.render(appListBean.icon));
 
         appListHolder.itemView.setOnClickListener(view -> {

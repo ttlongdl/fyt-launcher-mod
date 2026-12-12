@@ -8909,14 +8909,7 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
 
         /** The capacity stored for the orientation; BarCapacity.MIN_LEFT_SLOTS before the first measure. */
         static int loadCapacity(Context context, boolean portrait) {
-            try {
-                int stored = context.getApplicationContext()
-                        .getSharedPreferences(LM_PREFS, Context.MODE_PRIVATE)
-                        .getInt(portrait ? KEY_CAPACITY_PORT : KEY_CAPACITY_LAND, BarCapacity.MIN_LEFT_SLOTS);
-                return Math.max(BarCapacity.MIN_LEFT_SLOTS, Math.min(BarCapacity.LEFT_MEMORY, stored));
-            } catch (Exception e) {
-                return BarCapacity.MIN_LEFT_SLOTS;
-            }
+            return BarCapacity.MIN_LEFT_SLOTS;
         }
 
         private void storeCapacity(int capacity) {

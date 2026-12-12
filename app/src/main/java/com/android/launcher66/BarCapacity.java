@@ -197,14 +197,8 @@ public final class BarCapacity {
      * floor(height / (icon * LEFT_MIN_ICON_PITCH)), within [MIN_LEFT_SLOTS, LEFT_MEMORY].
      */
     public static int leftCapacity(int height, int iconSize) {
-        if (height <= 0 || iconSize <= 0) {
-            return MIN_LEFT_SLOTS;
-        }
-        int capacity = (int) Math.floor(height / (iconSize * LEFT_MIN_ICON_PITCH) + CAPACITY_EPSILON);
-        capacity = Math.max(MIN_LEFT_SLOTS, Math.min(LEFT_MEMORY, capacity));
-        logOnce(true, "left: available=" + height + " icon=" + iconSize + " pitch=" + LEFT_MIN_ICON_PITCH
-                + " capacity=" + capacity);
-        return capacity;
+        // CarPlay probe: four recent apps plus the dedicated drawer button.
+        return MIN_LEFT_SLOTS;
     }
 
     /** Keeps the log to one line per change; the capacities are asked for on every rebuild. */
