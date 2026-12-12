@@ -2181,6 +2181,7 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
     @Override
     protected void onResume() {
         super.onResume();
+        applyCarPlayFullscreen();
         mWallpaperPicker.hideWallpaperPickerIndicator();
         if (LauncherApplication.isFytDevice()) {
             // A like changed in the stock player's own screen: read before the hearts are drawn
@@ -3364,7 +3365,8 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
         if (isDestroyed() || isFinishing()) {
             return; // stopServicesOnDestroy() takes care of it
         }
-        statusBarSwipeDetection = mPrefs.getBoolean(Keys.SWIPE_DETECTOR, false);
+        statusBarSwipeDetection = !CarPlayDock.enabled(mPrefs)
+                && mPrefs.getBoolean(Keys.SWIPE_DETECTOR, false);
         Intent intent = new Intent(LauncherApplication.sApp, StatusBarSwipeDetector.class);
         Context app = LauncherApplication.sApp;
         // The start or stop itself is a binder call into the activity manager, which waits for its
@@ -4052,6 +4054,7 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
         // mHasFocus stays false, as before PinnedPipFocus.
         mHasFocus = hasFocus;
         if (hasFocus) {
+            applyCarPlayFullscreen();
             com.syu.util.WindowHostVdView.noteLauncherInteraction();
             mHomeRecovery.scheduleFocusHomeRecovery("focus");
         }
@@ -4353,6 +4356,22 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
         weatherTemp1 = (TextView) barWeatherView.findViewById(ResValue.getInstance().weather_temp1);
     }
 
+    /** Probe window-scoped fullscreen only; leave PiP coordinate calculations unchanged. */
+    private void applyCarPlayFullscreen() {
+        if (mPrefs == null) return;
+        boolean enabled = CarPlayDock.enabled(mPrefs);
+        View decor = getWindow().getDecorView();
+        int mask = View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+        int flags = decor.getSystemUiVisibility();
+        if (enabled) {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+            decor.setSystemUiVisibility(flags | mask | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+        } else {
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+            decor.setSystemUiVisibility(flags & ~mask);
+        }
+    }
+
     private void setupViews() {
         final DragController dragController = mDragController;
 
@@ -4362,6 +4381,7 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
 
         mLauncherView.setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        applyCarPlayFullscreen();
 
         // Setup the drag layer
         mDragLayer.setup(this, dragController);
