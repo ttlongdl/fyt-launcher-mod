@@ -607,8 +607,20 @@ final class LauncherAppBars {
     void setupRecyclerView(RecyclerView recyclerView) {
         Log.d(Launcher.TAG, "setupRecyclerView started");
 
-        // Force visibility
-        recyclerView.setVisibility(CarPlayDock.enabled(mLauncher.mPrefs) ? View.GONE : View.VISIBLE);
+        // Keep the legacy view for ID lookups, but never attach a drawing adapter in CarPlay.
+        if (CarPlayDock.enabled(mLauncher.mPrefs)) {
+            recyclerView.setAdapter(null);
+            recyclerView.setLayoutManager(null);
+            recyclerView.setVisibility(View.GONE);
+            recyclerView.setAlpha(0f);
+            recyclerView.setEnabled(false);
+            initializeAppList();
+            if (!mApplyingBarSnapshot) mLauncher.requestCustomElementsSetup("setupRecyclerView");
+            return;
+        }
+        recyclerView.setAlpha(1f);
+        recyclerView.setEnabled(true);
+        recyclerView.setVisibility(View.VISIBLE);
 
         // Do not recreate the LayoutManager if the correct one is already attached —
         // setLayoutManager() detaches all children and causes a visible flicker.
