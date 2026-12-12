@@ -13,6 +13,7 @@ import androidx.appcompat.widget.AppCompatTextView;
 import androidx.preference.PreferenceManager;
 
 import com.android.launcher66.Launcher;
+import com.android.launcher66.R;
 import com.android.launcher66.LauncherApplication;
 import com.android.launcher66.settings.Keys;
 import com.syu.widget.util.TimeUtil;
