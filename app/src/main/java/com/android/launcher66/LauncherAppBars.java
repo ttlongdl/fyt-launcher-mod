@@ -871,7 +871,7 @@ final class LauncherAppBars {
         if (recycler.getAdapter() != mCarPlayAppsAdapter) recycler.setAdapter(mCarPlayAppsAdapter);
         mCarPlayAppsAdapter.notifyDataSetChanged(mAppListData);
         View home = dock.findViewById(R.id.carplay_apps_home);
-        home.setOnClickListener(v -> mLauncher.showWorkspace(true));
+        home.setOnClickListener(v -> mLauncher.returnFromAllApps());
         home.setOnLongClickListener(v -> {
             CarPlayRecents.open(mLauncher);
             return true;

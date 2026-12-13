@@ -2063,10 +2063,7 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
                 if (com.syu.util.WindowHostVdView.forwardBackToFocusedPane()) return;
                 if (isAllAppsVisible()) {
                     if (Launcher.this.mAppsCustomizeContent != null && (Launcher.this.mAppsCustomizeContent.getContentType() == AppsCustomizePagedView.ContentType.Applications || Launcher.this.mAppsCustomizeContent.getContentType() == AppsCustomizePagedView.ContentType.Widgets)) {
-                        helpers.setInAllApps(false);
-                        onBackPip = true;
-                        showWorkspace(true);
-                        mPipStarter.initPip("showWorkspace", null, false);
+                        returnFromAllApps();
                     } else {
                         setButtonVisible(true);
                         if (Launcher.this.mAllAppsButton != null) {
@@ -7515,6 +7512,14 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
         if (level >= 60) {
             mAppsCustomizeTabHost.onTrimMemory();
         }
+    }
+
+    /** Share the native Back recovery path with the CarPlay drawer Home button. */
+    void returnFromAllApps() {
+        helpers.setInAllApps(false);
+        onBackPip = true;
+        showWorkspace(true);
+        mPipStarter.initPip("showWorkspace", null, false);
     }
 
     public void showWorkspace(boolean animated) {

@@ -101,9 +101,13 @@ public class Date extends AppCompatTextView implements SharedPreferences.OnShare
     }
 
     public void setDate() {
-        String mText = TimeUtil.getDateOfToday(this.mContext, getDateStringFormat(LauncherApplication.sApp.getResources().getInteger(R.integer.apps_timewidget_show)));
+        boolean dashboardClock = getParent() instanceof View
+                && ((View) getParent()).findViewById(R.id.carplay_large_clock) != null;
+        String mText = TimeUtil.getDateOfToday(this.mContext, dashboardClock
+                ? "dd/MM/yyyy"
+                : getDateStringFormat(LauncherApplication.sApp.getResources().getInteger(R.integer.apps_timewidget_show)));
         final float targetSize = Launcher.widgetTextSizeBasic +
-                ((getParent() instanceof View && ((View) getParent()).findViewById(R.id.carplay_large_clock) != null) ? 2f : 0f);
+                ((getParent() instanceof View && ((View) getParent()).findViewById(R.id.carplay_large_clock) != null) ? 5f : 0f);
         
         setText(mText);
         
