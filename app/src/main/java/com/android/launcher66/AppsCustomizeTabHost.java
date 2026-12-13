@@ -41,6 +41,8 @@ public class AppsCustomizeTabHost extends TabHost implements LauncherTransitiona
     private ViewGroup mTabs;
     private ViewGroup mTabsContainer;
     private boolean mTransitioningToWorkspace;
+    private View mCarPlayAppsDock;
+    private int mCarPlayDockWidth;
 
     public AppsCustomizeTabHost(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -69,9 +71,33 @@ public class AppsCustomizeTabHost extends TabHost implements LauncherTransitiona
         FrameLayout.LayoutParams flp = (FrameLayout.LayoutParams) this.mContent.getLayoutParams();
         flp.topMargin = insets.top;
         flp.bottomMargin = insets.bottom;
-        flp.leftMargin = insets.left;
+        flp.leftMargin = insets.left + mCarPlayDockWidth;
         flp.rightMargin = insets.right;
         this.mContent.setLayoutParams(flp);
+    }
+
+    /** Keep the drawer dock inside this Activity, separate from the Workspace dock. */
+    void configureCarPlayDock(Launcher launcher) {
+        boolean enabled = CarPlayDock.enabled(launcher.mPrefs);
+        mCarPlayDockWidth = enabled ? Math.max(0, launcher.calculatedLeftBarWidth) : 0;
+        if (enabled && mCarPlayDockWidth > 0) {
+            if (mCarPlayAppsDock == null) {
+                mCarPlayAppsDock = mLayoutInflater.inflate(R.layout.carplay_apps_dock, this, false);
+                addView(mCarPlayAppsDock, new FrameLayout.LayoutParams(mCarPlayDockWidth,
+                        ViewGroup.LayoutParams.MATCH_PARENT, android.view.Gravity.LEFT | android.view.Gravity.TOP));
+            }
+            FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) mCarPlayAppsDock.getLayoutParams();
+            lp.width = mCarPlayDockWidth;
+            lp.leftMargin = mInsets.left;
+            lp.topMargin = mInsets.top;
+            lp.bottomMargin = mInsets.bottom;
+            mCarPlayAppsDock.setLayoutParams(lp);
+            mCarPlayAppsDock.setVisibility(View.VISIBLE);
+            launcher.mAppBars.setupCarPlayAppsDock(mCarPlayAppsDock);
+        } else if (mCarPlayAppsDock != null) {
+            mCarPlayAppsDock.setVisibility(View.GONE);
+        }
+        setInsets(new Rect(mInsets));
     }
 
     @Override

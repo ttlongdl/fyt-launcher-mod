@@ -77,6 +77,7 @@ final class LauncherAppBars {
 
     LeftAppListAdapter mLeftAppListAdapter;
     private AppListAdapter mCarPlayAdapter;
+    private AppListAdapter mCarPlayAppsAdapter;
 
     List<AppListBean> mLeftAppListData;
 
@@ -861,9 +862,26 @@ final class LauncherAppBars {
         }
     }
 
+    void setupCarPlayAppsDock(View dock) {
+        RecyclerView recycler = dock.findViewById(R.id.carplay_apps_recycler);
+        if (mCarPlayAppsAdapter == null) mCarPlayAppsAdapter = new AppListAdapter(mLauncher, mAppListData, true);
+        if (!(recycler.getLayoutManager() instanceof CarPlayLayoutManager))
+            recycler.setLayoutManager(new CarPlayLayoutManager(mLauncher));
+        recycler.setItemAnimator(null);
+        if (recycler.getAdapter() != mCarPlayAppsAdapter) recycler.setAdapter(mCarPlayAppsAdapter);
+        mCarPlayAppsAdapter.notifyDataSetChanged(mAppListData);
+        View home = dock.findViewById(R.id.carplay_apps_home);
+        home.setOnClickListener(v -> mLauncher.showWorkspace(true));
+        home.setOnLongClickListener(v -> {
+            CarPlayRecents.open(mLauncher);
+            return true;
+        });
+    }
+
     private void syncCarPlayDock() {
-        if (mCarPlayAdapter != null && CarPlayDock.enabled(mLauncher.mPrefs))
-            mCarPlayAdapter.notifyDataSetChanged(mAppListData);
+        if (!CarPlayDock.enabled(mLauncher.mPrefs)) return;
+        if (mCarPlayAdapter != null) mCarPlayAdapter.notifyDataSetChanged(mAppListData);
+        if (mCarPlayAppsAdapter != null) mCarPlayAppsAdapter.notifyDataSetChanged(mAppListData);
     }
 
     void initializeLeftAppData() {

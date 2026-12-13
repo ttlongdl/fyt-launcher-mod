@@ -52,8 +52,13 @@ public class PagedViewIcon extends androidx.appcompat.widget.AppCompatTextView {
             PagedViewIcon.PressedCallback cb) {
         mIcon = info.iconBitmap;
         mPressedCallback = cb;
-        setCompoundDrawables(null, Utilities.createIconDrawable(mIcon),
-                null, null);
+        android.graphics.drawable.Drawable drawable = Utilities.createIconDrawable(mIcon);
+        if (CarPlayDock.enabled(androidx.preference.PreferenceManager.getDefaultSharedPreferences(getContext()))) {
+            android.graphics.Rect bounds = drawable.getBounds();
+            int size = Math.round(Math.min(bounds.width(), bounds.height()) * 1.15f);
+            drawable.setBounds(0, 0, size, size);
+        }
+        setCompoundDrawables(null, drawable, null, null);
         setText(info.title);
         setTag(info);
     }

@@ -4473,6 +4473,7 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
             mAppsCustomizeContent.setLayoutParams(appsCustomizeLayoutParams);
         }
         mAppsCustomizeContent.setup(this, dragController);
+        mAppsCustomizeTabHost.configureCarPlayDock(this);
 
         // Setup the drag controller (drop targets have to be added in reverse order in priority)
         dragController.setDragScoller(mWorkspace);
@@ -7611,6 +7612,7 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
             }
             hideHotseat(true);
             LauncherApplication.sApp.getResources().getBoolean(R.bool.apps_hotseat_hide);
+            mAppsCustomizeTabHost.configureCarPlayDock(this);
             showAppsCustomizeHelper(animated, true, contentType);
             mAppsCustomizeTabHost.requestFocus();
             mState = State.APPS_CUSTOMIZE;

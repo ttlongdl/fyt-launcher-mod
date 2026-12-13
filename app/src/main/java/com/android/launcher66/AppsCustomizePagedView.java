@@ -379,8 +379,9 @@ public class AppsCustomizePagedView extends PagedViewWithDraggableItems implemen
         DeviceProfile grid = app.getDynamicGrid().getDeviceProfile();
         mWidgetSpacingLayout.setPadding(mPageLayoutPaddingLeft, mPageLayoutPaddingTop,
                 mPageLayoutPaddingRight, mPageLayoutPaddingBottom);
-        mCellCountX = (int) grid.allAppsNumCols;
-        mCellCountY = (int) grid.allAppsNumRows;
+        boolean carPlay = mLauncher != null && CarPlayDock.enabled(mLauncher.mPrefs);
+        mCellCountX = carPlay ? 5 : (int) grid.allAppsNumCols;
+        mCellCountY = carPlay ? 4 : (int) grid.allAppsNumRows;
         updatePageCounts();
 
         // Force a measure to update recalculate the gaps
