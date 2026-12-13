@@ -7618,7 +7618,13 @@ public class Launcher extends AppCompatActivity implements View.OnClickListener,
             hideHotseat(true);
             LauncherApplication.sApp.getResources().getBoolean(R.bool.apps_hotseat_hide);
             mAppsCustomizeTabHost.configureCarPlayDock(this);
-            showAppsCustomizeHelper(animated, true, contentType);
+            // CarPlay has a dock in both views; zooming the old Workspace exposes
+            // a second, shrinking dock behind the drawer. Use the native immediate
+            // transition and hide Workspace after its transition callbacks finish.
+            boolean directCarPlayDrawer = CarPlayDock.enabled(mPrefs)
+                    && contentType == AppsCustomizePagedView.ContentType.Applications;
+            showAppsCustomizeHelper(directCarPlayDrawer ? false : animated, true, contentType);
+            if (directCarPlayDrawer) mWorkspace.setVisibility(View.INVISIBLE);
             mAppsCustomizeTabHost.requestFocus();
             mState = State.APPS_CUSTOMIZE;
             mWorkspace.updateEdgeHandle("showAllApps");
